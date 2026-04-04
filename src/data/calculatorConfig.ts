@@ -442,7 +442,7 @@ export const calculatorConfigs: Record<string, CalculatorConfig> = {
       const nums = inputs.numbers.split(',').map((n: string) => parseFloat(n.trim())).filter((n: number) => !isNaN(n));
       if (nums.length === 0) return [{ id: 'error', label: 'Error', value: 'Please enter valid numbers' }];
       
-      const sum = nums.reduce((a, b) => a + b, 0);
+      const sum = nums.reduce((a: number, b: number) => a + b, 0);
       const mean = sum / nums.length;
       const sorted = [...nums].sort((a, b) => a - b);
       const median = nums.length % 2 === 0 ? (sorted[nums.length / 2 - 1] + sorted[nums.length / 2]) / 2 : sorted[Math.floor(nums.length / 2)];
@@ -450,7 +450,7 @@ export const calculatorConfigs: Record<string, CalculatorConfig> = {
       
       // Calculate mode
       const frequency: Record<number, number> = {};
-      nums.forEach(n => frequency[n] = (frequency[n] || 0) + 1);
+      nums.forEach((n: number) => frequency[n] = (frequency[n] || 0) + 1);
       const maxFreq = Math.max(...Object.values(frequency));
       const modes = Object.keys(frequency).filter(k => frequency[parseInt(k)] === maxFreq).map(Number);
       
