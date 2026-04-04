@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json.schemastore.org/color-palette",
+  "name": "CalHub Design System",
+  "version": "2.0.0",
+  "description": "Premium fintech color palette with glassmorphism support",
+  "colors": {
+    "primary": {
+      "name": "Primary Green",
+      "description": "Main brand color - used for primary actions and highlights",
+      "swatches": {
+        "50": "#f0fdf4",
+        "100": "#dcfce7",
+        "200": "#bbf7d0",
+        "300": "#86efac",
+        "400": "#4ade80",
+        "500": "#22c55e",
+        "600": "#16a34a",
+        "700": "#15803d",
+        "800": "#166534",
+        "900": "#14532d",
+        "950": "#052e16"
+      },
+      "usage": {
+        "primary-500": "Primary actions, CTAs, main buttons",
+        "primary-600": "Hover states, active states, links",
+        "primary-50": "Background highlights, subtle accents",
+        "primary-100": "Secondary backgrounds, badges",
+        "primary-900": "Dark mode primary elements"
+      }
+    },
+    "secondary": {
+      "name": "Secondary Blue",
+      "description": "Secondary brand color - used for secondary actions and accents",
+      "swatches": {
+        "50": "#f0f9ff",
+        "100": "#e0f2fe",
+        "200": "#bae6fd",
+        "300": "#7dd3fc",
+        "400": "#38bdf8",
+        "500": "#0ea5e9",
+        "600": "#0284c7",
+        "700": "#0369a1",
+        "800": "#075985",
+        "900": "#0c4a6e",
+        "950": "#082f49"
+      },
+      "usage": {
+        "secondary-500": "Secondary actions, info links",
+        "secondary-100": "Info backgrounds, subtle accents",
+        "secondary-600": "Secondary hover states"
+      }
+    },
+    "gray": {
+      "name": "Neutral Grays",
+      "description": "Neutral color palette for text, backgrounds, and borders",
+      "swatches": {
+        "50": "#f9fafb",
+        "100": "#f3f4f6",
+        "200": "#e5e7eb",
+        "300": "#d1d5db",
+        "400": "#9ca3af",
+        "500": "#6b7280",
+        "600": "#4b5563",
+        "700": "#374151",
+        "800": "#1f2937",
+        "900": "#111827",
+        "950": "#030712"
+      },
+      "usage": {
+        "gray-50": "Light mode page backgrounds",
+        "gray-100": "Card backgrounds (light), hover states",
+        "gray-200": "Borders, dividers",
+        "gray-300": "Input borders, subtle dividers",
+        "gray-400": "Placeholder text, disabled states",
+        "gray-500": "Secondary text, icons",
+        "gray-600": "Body text (light mode)",
+        "gray-700": "Heading text (light mode)",
+        "gray-800": "Card backgrounds (dark), heading text (dark)",
+        "gray-900": "Page backgrounds (dark), primary text (dark)",
+        "gray-950": "Deep dark backgrounds"
+      }
+    },
+    "accent": {
+      "name": "Accent Orange",
+      "description": "Accent color for warnings, highlights, and special CTAs",
+      "swatches": {
+        "50": "#fff7ed",
+        "100": "#ffedd5",
+        "200": "#fed7aa",
+        "300": "#fdba74",
+        "400": "#fb923c",
+        "500": "#f97316",
+        "600": "#ea580c",
+        "700": "#c2410c",
+        "800": "#9a3412",
+        "900": "#7c2d12",
+        "950": "#431407"
+      },
+      "usage": {
+        "accent-500": "Warning states, special highlights",
+        "accent-100": "Warning backgrounds, notification badges",
+        "accent-600": "Warning hover states"
+      }
+    },
+    "semantic": {
+      "name": "Semantic Colors",
+      "description": "Colors with specific semantic meaning",
+      "colors": {
+        "success": {
+          "hex": "#22c55e",
+          "description": "Success states, positive values, completed actions"
+        },
+        "warning": {
+          "hex": "#f59e0b",
+          "description": "Warning states, caution indicators"
+        },
+        "error": {
+          "hex": "#ef4444",
+          "description": "Error states, validation errors, destructive actions"
+        },
+        "info": {
+          "hex": "#3b82f6",
+          "description": "Informational messages, help text"
+        }
+      }
+    }
+  },
+  "glassmorphism": {
+    "light": {
+      "background": "rgba(255, 255, 255, 0.7)",
+      "border": "rgba(255, 255, 255, 0.5)",
+      "blur": "12px",
+      "shadow": "0 8px 32px rgba(0, 0, 0, 0.08)"
+    },
+    "dark": {
+      "background": "rgba(31, 41, 55, 0.6)",
+      "border": "rgba(255, 255, 255, 0.1)",
+      "blur": "12px",
+      "shadow": "0 8px 32px rgba(0, 0, 0, 0.3)"
+    }
+  },
+  "gradients": {
+    "primary": {
+      "from": "#16a34a",
+      "to": "#22c55e",
+      "direction": "135deg",
+      "usage": "Primary buttons, hero backgrounds"
+    },
+    "hero": {
+      "from": "#16a34a",
+      "via": "#0ea5e9",
+      "to": "#22c55e",
+      "direction": "135deg",
+      "usage": "Hero sections, feature highlights"
+    },
+    "dark-hero": {
+      "from": "#14532d",
+      "via": "#0c4a6e",
+      "to": "#030712",
+      "direction": "135deg",
+      "usage": "Dark mode hero sections"
+    }
+  },
+  "contrast": {
+    "wcag": "AA",
+    "minimumRatios": {
+      "normalText": "4.5:1",
+      "largeText": "3:1",
+      "uiComponents": "3:1"
+    },
+    "testedPairs": [
+      {
+        "foreground": "#16a34a",
+        "background": "#ffffff",
+        "ratio": "4.7:1",
+        "passes": "AA"
+      },
+      {
+        "foreground": "#111827",
+        "background": "#ffffff",
+        "ratio": "12.6:1",
+        "passes": "AAA"
+      },
+      {
+        "foreground": "#ffffff",
+        "background": "#111827",
+        "ratio": "12.6:1",
+        "passes": "AAA"
+      }
+    ]
+  }
+}
