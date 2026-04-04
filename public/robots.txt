@@ -1,0 +1,12 @@
+# CalHub - Calculator Platform
+# https://calhub.com
+
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://calhub.com/sitemap.xml
+
+# Crawl-delay (optional, for respectful crawling)
+Crawl-delay: 1

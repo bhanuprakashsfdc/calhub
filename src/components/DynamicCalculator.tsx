@@ -50,15 +50,42 @@ export default function DynamicCalculator({ calculatorId }: DynamicCalculatorPro
     // Calculate results if no errors
     if (!hasError) {
       try {
-        const calculatedResults = config.calculate(values);
-        setResults(calculatedResults.map(r => ({
+        // Pre-validate values for common edge cases
+        const safeValues = { ...values };
+        Object.keys(safeValues).forEach(key => {
+          const val = safeValues[key];
+          if (typeof val === 'number') {
+            // Check for NaN, Infinity, or extremely large numbers
+            if (isNaN(val) || !isFinite(val) || Math.abs(val) > 1e15) {
+              throw new Error(`Invalid value for ${key}: ${val}`);
+            }
+          }
+        });
+
+        const calculatedResults = config.calculate(safeValues);
+        
+        // Validate results for edge cases
+        const safeResults = calculatedResults.map(r => {
+          if (typeof r.value === 'number') {
+            if (isNaN(r.value) || !isFinite(r.value)) {
+              return { ...r, value: 'Undefined' };
+            }
+          }
+          return r;
+        });
+
+        setResults(safeResults.map(r => ({
           label: r.label,
           value: r.value,
           primary: r.primary,
         })));
       } catch (e) {
         console.error('Calculation error:', e);
-        setResults([]);
+        setResults([{
+          label: 'Error',
+          value: 'Calculation error. Please check your inputs.',
+          primary: false,
+        }]);
       }
     } else {
       setResults([]);

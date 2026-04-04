@@ -81,8 +81,12 @@ function CalculatorLoadingFallback() {
 export default function CalculatorPage() {
   const { category, name } = useParams<{ category: string; name: string }>();
   
+  // Strip .html extension if present (for SEO-friendly URLs)
+  const cleanName = name?.endsWith('.html') ? name.slice(0, -5) : name;
+  const cleanCategory = category?.endsWith('.html') ? category.slice(0, -5) : category;
+  
   // Find calculator by path
-  const calculator = calculators.find(c => c.path === `/calculator/${category}/${name}`);
+  const calculator = calculators.find(c => c.path === `/calculator/${cleanCategory}/${cleanName}`);
   
   if (!calculator) {
     return <Navigate to="/" replace />;

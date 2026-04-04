@@ -1184,7 +1184,7 @@ export function getCalculatorsByCategory(category: string): CalculatorConfig[] {
 export function searchCalculators(query: string): CalculatorConfig[] {
   const lowerQuery = query.toLowerCase().trim();
   if (!lowerQuery) return getAllCalculatorConfigs();
-  
+
   return getAllCalculatorConfigs().filter(calc => {
     const nameMatch = calc.title.toLowerCase().includes(lowerQuery);
     const descMatch = calc.description.toLowerCase().includes(lowerQuery);
@@ -1192,3 +1192,9 @@ export function searchCalculators(query: string): CalculatorConfig[] {
     return nameMatch || descMatch || keywordMatch;
   });
 }
+
+// Import additional calculator configurations
+import { additionalCalculatorConfigs } from './additionalCalculatorConfigs';
+
+// Merge additional configs into main registry
+Object.assign(calculatorConfigs, additionalCalculatorConfigs);

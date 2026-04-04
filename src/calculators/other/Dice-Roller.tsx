@@ -1,20 +1,11 @@
 import { useState, useEffect } from 'react';
 import CalculatorLayout from '../../components/CalculatorLayout';
 
-interface Result {
-  total: number;
-  rolls: number[];
-  min: number;
-  max: number;
-  average: number;
-}
-
 export default function DiceRollerCalculator() {
   const [numDice, setNumDice] = useState(2);
   const [numSides, setNumSides] = useState(6);
   const [modifier, setModifier] = useState(0);
-  const [result, setResult] = useState<Result | null>(null);
-  // rollCount is used to track roll history
+  const [result, setResult] = useState<any>(null);
 
   const rollDice = () => {
     const rolls: number[] = [];
@@ -29,10 +20,8 @@ export default function DiceRollerCalculator() {
       rolls,
       min: numDice * 1 + modifier,
       max: numDice * numSides + modifier,
-      average: (numDice * (numSides + 1)) / 2 + modifier
+      average: ((numDice * (numSides + 1)) / 2 + modifier).toFixed(1),
     });
-    
-    // rollCount incremented for tracking
   };
 
   useEffect(() => {
@@ -48,7 +37,7 @@ export default function DiceRollerCalculator() {
         { label: 'Total', value: `${result.total}`, primary: true },
         { label: 'Rolls', value: `[${result.rolls.join(', ')}]${modifier !== 0 ? ` ${modifier > 0 ? '+' : ''}${modifier}` : ''}` },
         { label: 'Range', value: `${result.min} - ${result.max}` },
-        { label: 'Average', value: result.average.toFixed(1) },
+        { label: 'Average', value: result.average },
       ] : []}
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -104,7 +93,7 @@ export default function DiceRollerCalculator() {
         <div className="mt-4 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Individual Rolls:</h4>
           <div className="flex flex-wrap gap-2">
-            {result.rolls.map((roll, index) => (
+            {result.rolls.map((roll: number, index: number) => (
               <span
                 key={index}
                 className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 font-bold"
