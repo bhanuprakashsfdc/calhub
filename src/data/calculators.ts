@@ -663,15 +663,6 @@ export const calculators: Calculator[] = [
     path: '/calculator/finance/credit-card-calculator',
   },
   {
-    id: 'investment-calculator',
-    name: 'Investment Calculator',
-    description: 'Calculate investment returns and compound growth',
-    category: 'finance',
-    icon: '📈',
-    keywords: ['investment', 'returns', 'compound', 'growth', 'portfolio'],
-    path: '/calculator/finance/investment-calculator',
-  },
-  {
     id: 'retirement-calculator',
     name: 'Retirement Calculator',
     description: 'Plan your retirement savings and calculate your future nest egg',
@@ -681,15 +672,6 @@ export const calculators: Calculator[] = [
     path: '/calculator/finance/retirement-calculator',
   },
   {
-    id: 'budget-calculator',
-    name: 'Budget Calculator',
-    description: 'Create and track your monthly budget',
-    category: 'finance',
-    icon: '📊',
-    keywords: ['budget', 'expenses', 'income', 'savings', 'planning'],
-    path: '/calculator/finance/budget-calculator',
-  },
-  {
     id: 'compound-interest-calculator',
     name: 'Compound Interest Calculator',
     description: 'Calculate compound interest on savings and investments',
@@ -697,15 +679,6 @@ export const calculators: Calculator[] = [
     icon: '💰',
     keywords: ['compound', 'interest', 'savings', 'investment', 'growth'],
     path: '/calculator/finance/compound-interest-calculator',
-  },
-  {
-    id: 'simple-interest-calculator',
-    name: 'Simple Interest Calculator',
-    description: 'Calculate simple interest on loans and deposits',
-    category: 'finance',
-    icon: '🏦',
-    keywords: ['simple', 'interest', 'loan', 'deposit', 'principal'],
-    path: '/calculator/finance/simple-interest-calculator',
   },
   {
     id: 'income-tax-calculator',
@@ -1506,15 +1479,6 @@ export const calculators: Calculator[] = [
     icon: '📏',
     keywords: ['convert', 'units', 'measurement', 'metric', 'imperial'],
     path: '/calculator/conversion/unit-converter',
-  },
-  {
-    id: 'currency-converter',
-    name: 'Currency Converter',
-    description: 'Convert between different currencies',
-    category: 'conversion',
-    icon: '💱',
-    keywords: ['currency', 'exchange rate', 'usd', 'eur', 'inr'],
-    path: '/calculator/conversion/currency-converter',
   },
   {
     id: 'length-converter',
